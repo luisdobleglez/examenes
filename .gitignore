@@ -32,3 +32,6 @@ src/uploads/*
 !src/uploads/perfiles/
 src/uploads/perfiles/*
 !src/uploads/perfiles/.gitkeep
+
+# ── Actualizaciones de producción con datos de usuarios (correos, contraseñas) ─
+docker/db/actualizacion-*.sql
