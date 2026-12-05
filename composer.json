@@ -1,0 +1,11 @@
+{
+    "require": {
+        "dompdf/dompdf": "^3.1"
+    },
+    "config": {
+        "vendor-dir": "src/vendor",
+        "platform": {
+            "php": "8.2.30"
+        }
+    }
+}

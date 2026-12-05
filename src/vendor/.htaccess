@@ -1,0 +1,9 @@
+# Carpeta privada: nadie puede abrir sus archivos desde el navegador.
+# La aplicación sí los usa (PHP los lee del disco; las fotos se sirven con avatar.php).
+<IfModule mod_authz_core.c>
+    Require all denied
+</IfModule>
+<IfModule !mod_authz_core.c>
+    Order allow,deny
+    Deny from all
+</IfModule>

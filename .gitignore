@@ -1,0 +1,34 @@
+# ── Configuración sensible (contraseñas): nunca al repositorio ────────────────
+# El archivo activo y el de producción; se suben solo config.local.php (Docker)
+# y la plantilla config.prod.ejemplo.php
+src/inc/config.php
+src/inc/config.prod.php
+
+# ── Datos personales y documentos de trabajo ─────────────────────────────────
+exam.sql
+*.xlsx
+*.pdf
+
+# ── Herramientas temporales ──────────────────────────────────────────────────
+src/diagnostico.php
+
+# ── Dependencias de Composer (se instalan con «composer install») ────────────
+src/vendor/*
+!src/vendor/.htaccess
+
+# ── Logs ──────────────────────────────────────────────────────────────────────
+*.log
+php-server.*.log
+
+# ── Sistema y editores ───────────────────────────────────────────────────────
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# ── Fotos de perfil subidas por los usuarios ──────────────────────────────────
+src/uploads/*
+!src/uploads/.htaccess
+!src/uploads/perfiles/
+src/uploads/perfiles/*
+!src/uploads/perfiles/.gitkeep
