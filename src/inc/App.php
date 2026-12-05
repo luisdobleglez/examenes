@@ -1466,7 +1466,7 @@ class App
         'vuelta'             => 'Vuelve al examen',
         'ventana_reducida'   => 'Ventana no maximizada',
         'ventana_maximizada' => 'Vuelve a maximizar la ventana',
-        'pegado'             => 'Pega texto en una respuesta',
+        'pegado'             => 'Intenta pegar texto en una respuesta (bloqueado)',
         'herramientas_atajo'    => 'Intenta abrir las herramientas de desarrollo (bloqueado)',
         'herramientas_abiertas' => 'Herramientas de desarrollo abiertas',
         'herramientas_cerradas' => 'Cierra las herramientas de desarrollo',

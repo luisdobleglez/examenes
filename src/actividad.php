@@ -73,7 +73,7 @@ $app->pintarCabecera('Actividad de ' . trim($intento['nombre'] . ' ' . $intento[
         </li>
         <li class="<?php echo $pegados ? 'alerta' : '' ?>">
             <strong><?php echo $pegados ?></strong>
-            pegado<?php echo $pegados === 1 ? '' : 's' ?> de texto
+            <?php echo $pegados === 1 ? 'intento' : 'intentos' ?> de pegar texto
         </li>
         <li class="<?php echo $herramientas ? 'alerta' : '' ?>">
             <strong><?php echo $herramientas ?></strong>
@@ -134,7 +134,7 @@ $app->pintarCabecera('Actividad de ' . trim($intento['nombre'] . ' ' . $intento[
 
     <p class="texto-muted nota-actividad">
         El navegador registra cuándo la página del examen pierde el foco o se oculta, cuándo la ventana deja de
-        estar maximizada, cuándo se pega texto en una respuesta y los intentos de abrir las herramientas de desarrollo
+        estar maximizada, los intentos de pegar texto en una respuesta (pegar está bloqueado) y los intentos de abrir las herramientas de desarrollo
         (los atajos y el clic derecho están bloqueados; si se abren desde el menú del navegador, se detectan cuando quedan acopladas a la ventana). No puede ver otros dispositivos (por ejemplo,
         un móvil), y una salida puede tener causas inocentes (una notificación, un aviso del sistema): úsalo como indicio, no como prueba.
     </p>

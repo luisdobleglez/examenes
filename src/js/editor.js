@@ -46,11 +46,24 @@ document.querySelectorAll("textarea[data-editor]").forEach((campo) => {
         editor.save();
         campo.dispatchEvent(new Event("input", { bubbles: true }));
       });
-      // El pegado ocurre dentro del iframe del editor: se avisa a la página (js/vigilancia.js)
-      editor.on("paste", (e) => {
-        const texto = e.clipboardData ? e.clipboardData.getData("text/plain") : "";
-        campo.dispatchEvent(new CustomEvent("pegado-editor", { bubbles: true, detail: { longitud: texto.length } }));
-      });
+      // Pegar o soltar texto ocurre dentro del iframe del editor: se avisa a la página con un evento
+      // cancelable. Si alguien lo cancela (js/vigilancia.js durante un examen), no se pega nada.
+      const avisarPegado = (e, via) => {
+        const datos = e.clipboardData || e.dataTransfer;
+        const texto = datos ? datos.getData("text/plain") : "";
+        const aviso = new CustomEvent("pegado-editor", {
+          bubbles: true,
+          cancelable: true,
+          detail: { longitud: texto.length, via },
+        });
+        if (!campo.dispatchEvent(aviso)) {
+          e.preventDefault();
+          e.stopImmediatePropagation?.();
+          return false;
+        }
+      };
+      editor.on("paste", (e) => avisarPegado(e, "pegar"));
+      editor.on("drop", (e) => avisarPegado(e, "arrastrar"));
     },
 
     // Ajustes de traducción (se aplican cuando ya se ha cargado langs/es.js)

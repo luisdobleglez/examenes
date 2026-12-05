@@ -8,7 +8,6 @@
   const URL_REGISTRO = "vigilancia.php?id=" + encodeURIComponent(new URLSearchParams(location.search).get("id") || "");
   const csrf = form.querySelector('input[name="csrf"]')?.value || "";
   const MIN_SEGUNDOS_FUERA = 1;   // salidas más cortas (p. ej. clic en la barra de direcciones) no cuentan
-  const MIN_PEGADO = 15;          // pegados de menos caracteres no se registran
   const TOLERANCIA_PX = 30;       // margen para considerar la ventana maximizada
   const esTactil = window.matchMedia("(pointer: coarse)").matches;
 
@@ -192,18 +191,48 @@
   document.addEventListener("fullscreenchange", comprobarTamano);
   setInterval(comprobarTamano, 3000);
 
-  // ── Pegados en las respuestas ──────────────────────────────────────────────
-  function registrarPegado(longitud, campo) {
-    if (longitud < MIN_PEGADO) return;
-    const tarjeta = campo?.closest(".pregunta-tarjeta");
-    const numero = tarjeta?.querySelector(".pregunta-numero")?.textContent.trim();
-    registrar("pegado", `${longitud} caracteres${numero ? " en la pregunta " + numero : ""}`);
+  // ── Pegar está bloqueado ───────────────────────────────────────────────────
+  // No se puede pegar ni arrastrar texto a ninguna respuesta (campos de texto ni editores).
+  // Cada intento se bloquea, se avisa al alumno y se registra.
+  let ultimoPegado = { clave: null, t: 0 };
+
+  function bloquearPegado(e, longitud, campo, via) {
+    e.preventDefault();
+    e.stopPropagation();
+    const tarjeta = campo?.closest?.(".pregunta-tarjeta");
+    const numero = tarjeta?.querySelector(".pregunta-numero")?.textContent.trim()
+      || (campo?.closest?.(".tox-dialog") ? "en la ventana de bloque de código" : "");
+    // Varios intentos seguidos en la misma pregunta (p. ej. repetir Ctrl+V) cuentan como uno cada 3 s
+    const clave = (numero || "") + via;
+    if (clave !== ultimoPegado.clave || Date.now() - ultimoPegado.t > 3000) {
+      registrar(
+        "pegado",
+        (via === "arrastrar" ? "Arrastrar y soltar" : "Pegar") +
+        (longitud ? ` · ${longitud} caracteres` : "") +
+        (numero ? (/^\d+$/.test(numero) ? ` · pregunta ${numero}` : ` · ${numero}`) : "")
+      );
+    }
+    ultimoPegado = { clave, t: Date.now() };
+    mostrarAviso(
+      "No se puede pegar texto durante el examen: tienes que escribir tus respuestas. " +
+      "El intento queda registrado y el profesor lo verá junto a tu entrega.",
+      "pegado"
+    );
   }
 
-  form.addEventListener("paste", (e) => {
-    registrarPegado((e.clipboardData?.getData("text/plain") || "").length, e.target);
-  });
-  form.addEventListener("pegado-editor", (e) => registrarPegado(e.detail?.longitud || 0, e.target));
+  const longitudDe = (datos) => (datos?.getData("text/plain") || "").length;
+
+  // En todo el documento: también la ventana «Insertar bloque de código» del editor, que se abre fuera del formulario
+  document.addEventListener("paste", (e) => bloquearPegado(e, longitudDe(e.clipboardData), e.target, "pegar"), true);
+  document.addEventListener("drop", (e) => bloquearPegado(e, longitudDe(e.dataTransfer), e.target, "arrastrar"), true);
+  // Menús del sistema o del móvil que pegan sin disparar «paste»
+  document.addEventListener("beforeinput", (e) => {
+    if (e.inputType === "insertFromPaste" || e.inputType === "insertFromDrop" || e.inputType === "insertFromPasteAsQuotation") {
+      bloquearPegado(e, longitudDe(e.dataTransfer), e.target, e.inputType === "insertFromDrop" ? "arrastrar" : "pegar");
+    }
+  }, true);
+  // Editores TinyMCE (js/editor.js): cancelar el aviso impide el pegado dentro del editor
+  form.addEventListener("pegado-editor", (e) => bloquearPegado(e, e.detail?.longitud || 0, e.target, e.detail?.via));
 
   // ── Herramientas de desarrollo ─────────────────────────────────────────────
   // No se pueden impedir del todo (el menú del navegador no se puede bloquear), así que:

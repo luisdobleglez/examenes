@@ -138,7 +138,8 @@ $app->pintarCabecera($examen['titulo'], 'realizar', App::ESTILOS_CODIGO);
                 <li class="portada-examen__vigilancia">
                     Haz el examen con la <strong>ventana del navegador maximizada</strong> y sin salir de esta p&aacute;gina:
                     no abras otras pesta&ntilde;as, ventanas ni aplicaciones. <strong>Queda registrado</strong> cada vez que la p&aacute;gina
-                    pierde el foco, la ventana deja de estar maximizada o pegas texto en una respuesta, y el profesor lo ver&aacute; junto a tu entrega.
+                    pierde el foco o la ventana deja de estar maximizada, y el profesor lo ver&aacute; junto a tu entrega.
+                    <strong>No se puede copiar y pegar</strong> en las respuestas: tienes que escribirlas t&uacute;. Pegar est&aacute; bloqueado y cada intento queda registrado.
                     Tampoco puedes abrir las <strong>herramientas de desarrollo</strong> del navegador (F12, clic derecho &rarr; Inspeccionar&hellip;): est&aacute;n bloqueadas y cualquier intento queda registrado.
                 </li>
             </ul>
@@ -168,7 +169,7 @@ $app->pintarCabecera($examen['titulo'], 'realizar', App::ESTILOS_CODIGO);
             </div>
 
             <p class="recordatorio-vigilancia">
-                Mant&eacute;n la ventana maximizada y no salgas de esta p&aacute;gina: no abras las herramientas de desarrollo. Las salidas, los cambios de tama&ntilde;o, los pegados y los intentos de abrir las herramientas quedan registrados.
+                Mant&eacute;n la ventana maximizada y no salgas de esta p&aacute;gina: no abras las herramientas de desarrollo. No se puede pegar texto en las respuestas. Las salidas, los cambios de tama&ntilde;o y los intentos de pegar o de abrir las herramientas quedan registrados.
             </p>
 
             <?php if ($intento['reabierto'] !== null): ?>

@@ -24,7 +24,7 @@ Mientras el alumno hace el examen, el navegador registra en el servidor:
 
 - las salidas de la página (otra pestaña, otra ventana u otra aplicación) y su duración;
 - si la ventana deja de estar maximizada;
-- los pegados de texto en las respuestas;
+- los intentos de pegar o arrastrar texto a las respuestas (pegar está bloqueado);
 - los intentos de abrir las herramientas de desarrollo (los atajos y el clic derecho están bloqueados).
 
 El profesor lo ve en la página de actividad de cada entrega. Es un indicio, no una prueba: no detecta otros dispositivos.
